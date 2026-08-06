@@ -1,0 +1,325 @@
+TITLE: 2402.05272v1.pdf
+AUTHOR: Unknown
+PAGES: 23
+
+
+--- Page 1 ---
+Regime-Aware Asset Allocation: a Statistical Jump Model
+Approach
+Yizhan Shu∗, Chenyu Yu∗, John M. Mulvey∗ †
+February 9, 2024
+Abstract
+This article investigates the impact of regime switching on asset allocation decisions, with
+a primary focus on comparing different regime identification models. In contrast to traditional
+Markov-switching models, we adopt thestatistical jump model, a recently proposed robust model
+known for its ability to capture persistent market regimes by applying an explicit jump penalty.
+The feature set of our jump model comprises return and volatility features derived solely from
+the price series. We introduce a data-driven approach for selecting the jump penalty within
+a time-series cross-validation framework, which directly optimizes the performance metric of
+the regime-aware asset allocation strategy constructed following a comprehensive multi-step
+process. Through empirical analysis using daily return series from major US equity indices,
+we highlight the outperformance of employing jump models in comparison to both buy-and-
+hold strategies and Markov-switching asset allocation approaches. These results underline the
+enhanced robustness, interpretability, and realism inherent in asset allocation strategies guided
+by jump models, offering insights for portfolio managers.
+Keywords: Dynamic Asset Allocation; Statistical Jump Models; Regime Switching; Temporal
+Clustering
+∗Department of Operations Research and Financial Engineering, Princeton University, Princeton, USA
+†Yizhan Shu (corresponding author), yizhans@princeton.edu, Chenyu Yu, chenyu@princeton.edu, John M. Mulvey,
+mulvey@princeton.edu
+1
+arXiv:2402.05272v1  [q-fin.PM]  7 Feb 2024
+--- Page 2 ---
+1 Introduction
+Throughout history, traded markets have exhibited changing patterns of performance, such as
+significant spikes in volatility and correlation during market crashes. These dynamic market con-
+ditions are driven by a complex interplay of behavioral, political, and economic factors. A natural
+approach to understanding these variations is the identification of financial regimes – distinct time
+periods characterized by relatively homogeneous behavior that persists over extended durations.
+The study of regime-switching models originates from the work of Hamilton (1989), which primarily
+focused on macroeconomics and the study of business cycles. It was further extended into the realm
+of finance by Turner et al. (1989) and Ryd´ en et al. (1998), with a specific focus on stock market
+returns. Building upon these seminal works, various regime-switching models have been developed
+and applied to financial data (Hardy, 2001; Ang and Bekaert, 2002; Choi and Hammoudeh, 2010).
+Following the initial development of regime models, researchers began applying them to a range
+of downstream tasks, including portfolio construction. Many studies (Ang and Bekaert, 2004;
+Guidolin and Timmermann, 2007; Tu, 2010) have highlighted the advantages of integrating regime
+information into portfolio management strategies. Particularly after the 2008 financial crisis, the
+limitations of traditional strategic asset allocation, which aimed to create static “all-weather” port-
+folios, became evident. This led to a growing interest in dynamic asset allocation , which adapts
+portfolio weights based on market regime information to leverage favorable conditions and mitigate
+potential drawdown (Sheikh and Sun, 2012). Subsequently, various regime-switching asset alloca-
+tion models have been introduced (van Vliet and Blitz, 2011; Bae et al., 2014; Nystrup et al., 2015;
+Kim and Kwon, 2023).
+To incorporate regime information into portfolio decisions, we propose an interpretable four-step
+framework for the development of a regime-aware asset allocation strategy that includes 1. regime
+identification, 2. regime forecast, 3. regime-based portfolio model, and 4. out-of-sample testing.
+The first step constitutes an unsupervised learning problem, as the market regime remains a latent
+variable necessitating labeling for each period. The second step turns into a supervised problem
+focused on forecasting the probability of future regime states. Subsequently, regime forecasts are
+integrated into a portfolio optimization model, such as risk parity, in diverse ways. The final
+step involves the assessment of strategy performance over an independent test period. Numerous
+2
+--- Page 3 ---
+pieces of literature discussed in this article align with this overarching four-step process, and we
+find this framework valuable for its interpretability and flexibility. This multi-step approach draws
+from foundations in financial and behavioral economics and holds promise for achieving strong
+empirical performance. In contrast, an alternative methodology in the form of conditional portfolio
+optimization (Tuck et al., 2022; Chan et al., 2023) bases portfolio decisions on observable market
+conditions, with regime characteristics implicitly embedded into the strategy. While this method
+integrates regime dynamics indirectly, our direct, step-wise approach aims to provide enhanced
+strategy interpretability.
+Among the studies on regime-switching asset allocation, the work of Bulla et al. (2011) holds
+particular relevance to our research. Their study explores a basic two-asset scenario, switching
+between an all-cash and all-index position based on forecasts of whether the next period belongs
+to the high-volatility regime. In this article, we follow their principles because their straightfor-
+ward strategy framework forms a solid foundation for further study. We integrate their strategy
+seamlessly into our four-step process, introducing a key advancement in the first step of regime iden-
+tification. Here, we replace hidden Markov models (HMMs) with statistical jump models 1 (JMs), a
+recently introduced robust model known for its ability to identify persistent market regimes. This
+modification has the potential to address some of the limitations of HMMs in financial applica-
+tions, including issues related to statistical accuracy (Nystrup et al., 2020b,a) and the persistence
+of inferred hidden state sequences (Bulla, 2011).
+1.1 Contributions
+This article employs jump models to construct a practical regime-aware asset allocation strategy.
+This strategy, developed following our proposed four-step framework, is rigorously evaluated in a
+realistic out-of-sample testing that considers transaction costs. To ensure a fair comparison with
+HMMs, we construct our jump model using a straightforward feature set comprising return and
+volatility features derived solely from the price series itself. While prior research has demonstrated
+the improved statistical accuracy achieved by JMs in identifying hidden state sequences, our main
+contribution lies in showcasing that this can have tangible financial implications to generate excess
+1It is worth noting that the statistical jump models discussed herein are not related to jump-diffusion models, a
+common class of stochastic processes.
+3
+--- Page 4 ---
+profits.
+Our second contribution centers on the selection of the jump penalty, a critical hyperparameter
+in the application of jump models. We introduce a time-series cross-validation methodology, which
+directly optimizes the performance metric of downstream financial tasks linked to JMs. More
+precisely, we select the jump penalty that maximizes the Sharpe ratio of the JM-guided strategy
+over the validation period. In contrast to prior approaches that primarily rely on statistical criteria,
+our innovation lies in selecting a jump penalty that maximizes the practical benefits for financial
+applications associated with JMs.
+The empirical results, based on the daily return series from three major US indices spanning
+over a 50-year period, suggest that during the validation period, the impact of the jump penalty
+on strategy performance is favorable, facilitating the selection of the optimal jump penalty at the
+point where performance metrics peak. In the subsequent test period, our strategy, guided by the
+chosen jump penalty, outperforms both HMM-based and buy-and-hold strategies across various
+performance metrics, including return, Sharpe ratio, and maximum drawdown. Visualization re-
+veals that the regimes identified by JMs are more persistent and interpretable compared to those
+identified by HMMs, leading to higher returns.
+The paper proceeds as follows: Section 2 delves into the methodology, explaining the details
+of JMs and the asset allocation strategy framework within the context of our proposed four-step
+process. Section 3 covers the data and features used in our analysis. In Section 4, we present
+empirical results, comparing strategy performance and visualizing identified regimes. Finally, our
+paper concludes with key insights and implications in Section 5.
+2 Methodology
+2.1 Statistical Jump Models
+Hidden Markov models (HMMs) have been a foundational regime-switching model in financial
+data analysis, owing to their natural representation of hidden state variables as regimes. Neverthe-
+less, recent studies have highlighted that inherent characteristics in financial time series, including
+state persistence & imbalance, time-varying parameters, and limited sample sizes, have led to
+questions about HMM’s statistical accuracy for regime identification (Nystrup et al., 2020b,a),
+4
+--- Page 5 ---
+potentially affecting downstream performance 2. Additionally, HMMs, as parametric models, are
+susceptible to model mis-specification in both the conditional distributions and the sojourn time dis-
+tribution (Bulla and Bulla, 2006), producing inferred state sequences that lack genuine persistence
+(Bulla, 2011). The excess regime shifts can potentially lead to elevated turnover and transaction
+costs. To address these challenges, various non-parametric, data-driven alternatives like trend fil-
+tering (Mulvey and Liu, 2016) and spectral clustering HMMs (Zheng et al., 2021) have emerged.
+This article focuses on the application of jump models as one such alternative.
+In a recent work, Bemporad et al. (2018) introduced statistical jump models (JMs), an unsu-
+pervised learning model that fits multiple model parameters to a time series while incorporating
+temporal information. Specifically, given an observation sequence of D (standardized) features
+Y := {y0, . . . ,yT −1}, where yt ∈ RD for all t, we estimate a JM with K states by solving the
+optimization problem
+arg min
+Θ,S
+T −1X
+t=0
+l(yt, θst) + λ
+T −1X
+t=1
+1{st−1̸=st} , (1)
+where Θ :=
+
+θk ∈ RD : k = 0, . . . , K− 1
+	
+represents the collection of K model parameters, S :=
+{s0, . . . , sT −1} denotes the unobserved state sequence, l(·, ·) is a loss function between observations
+and model parameters, and λ ∈ R+ is a hyperparameter called the jump penalty. Each hidden state
+st takes on values in {0, . . . , K− 1} and is associated with a state-specific model parameter θst. We
+adhere to the standard practice of employing the scaled squared ℓ2-distance as the loss function,
+defined by l(y, θ) := 1
+2 ∥y − θ∥2
+2. After estimating a jump model, we can infer the transition
+probability matrix based on the optimal hidden state sequence and compute metrics such as mean
+and volatility within each cluster. In this article, the optimal hidden state ˆ st serves as the regime
+label for period t, a crucial role in our analysis.
+The objective function (1) represents a tradeoff between fitting the data with multiple model
+parameters and incorporating our prior beliefs about the persistence of the state sequence. At
+its core, the hyperparameter λ acts as a regulator for the fixed-cost regularization term, which is
+incurred whenever there is a transition between states. With a jump penalty of zero, the model
+simplifies to a k-means clustering algorithm, disregarding temporal information. As λ increases,
+state transitions become less frequent, until eventually all data points are classified into a single
+2As highlighted by Hess (2006), “a wrong regime forecast not only may lead to a non-optimal but to a detrimental
+allocation in the contrary direction relative to the ‘neutral’ single state”.
+5
+--- Page 6 ---
+cluster. Previously, the optimal selection of the hyperparameter λ has relied on statistical criteria
+such as information criteria (Cortese et al., 2023b) or in-sample accuracy (Nystrup et al., 2020b).
+This article, however, introduces a novel approach utilizing a cross-validation technique specifi-
+cally tailored to the downstream financial applications, as elaborated in the Step four of the next
+subsection.
+Minimizing objective function (1) jointly over model parameters Θ and the hidden state se-
+quence S typically involves a coordinate descent algorithm with two stages: 1. optimizing model
+parameters given a fixed state sequence, and 2. optimizing the state sequence given fixed model
+parameters. The second stage is crucial for online state inference in a real-time live setting, as
+discussed in Step one of the next subsection. Due to the non-convex nature of the objective func-
+tion, we run the coordinate descent algorithm ten times, each starting from a different initial value
+generated by the k-means++ algorithm, and retain the best result 3.
+Bemporad et al. (2018) demonstrate that, under certain assumptions, JMs nest HMMs in the
+probabilistic setting. Subsequently, Nystrup et al. (2020b) introduced JMs to financial applications,
+utilizing the feature set initially proposed in Zheng et al. (2021) 4. Their work showcases that JMs
+can achieve improved statistical accuracy compared to HMMs, when applied to financial data, and
+can yield a more persistent hidden state sequence.
+Several extensions to JMs have emerged. Nystrup et al. (2021) introduced a feature selection
+procedure on top of the jump model for handling high-dimensional feature sets, which gives JMs
+an advantage over HMMs in such scenarios. Additionally, Aydinhan et al. (2023) expanded JMs
+into the continuous statistical jump model (CJM) by generalizing the discrete hidden state variable
+into a probability vector over all states. This extension establishes a probabilistic interpretation
+where the hidden state vector represents the probability of each period belonging to each regime.
+While these probability values can be useful for the Step three of portfolio optimization models, our
+studys employ a straightforward 0/1 weight in the portfolio model, making no significant difference
+between using JM and CJM in terms of final strategy performance. Consequently, we present
+results for JM alone for simplicity.
+3Our HMM implementation using the Baum-Welch algorithm is also initialized ten times for improved performance.
+4A detailed explanation of the feature set we use can be found in Section 3.2.
+6
+--- Page 7 ---
+2.2 Regime-Aware Asset Allocation Strategy
+In this subsection, we will detail our asset allocation strategy. Before explaining each of the
+four steps, we want to emphasize three key principles drawn from Bulla et al. (2011). First, we use
+daily data instead of monthly data to reduce the impact of incorrect regime forecasts, which now
+typically span only a few days instead of a whole month. Second, we employ a two-state regime
+model, with regimes distinguished primarily by their volatility. In terms of notation, we assume
+the inferred hidden state ˆst ∈ {0, 1}, with ˆst = 1 indicating the high-volatility regime. Throughout
+our discussion, we will occasionally refer to the high-volatility regime as the market crash or bear
+market. Additionally, we impose a conservative transaction cost of 10 basis points for each one-way
+trade throughout the study.
+Step One: Regime Identification The first step involves real-time regime identification, where
+we use JMs to infer each day’s hidden state ˆ st as the regime label, immediately after the market
+return data rt for that day becomes available, without using any data beyond dayt+ 15. To achieve
+this, we initially fit a full two-state JM every six months, using a 2000-day lookback window covering
+a typical bull/bear market cycle. In essence, we update the model parameters biannually. Then
+within each six-month interval, we perform online state inference to obtain the regime label ˆ st
+in a live setting. Specifically, for each day t, we run the second stage of the coordinate descent
+algorithm, minimizing the objective function (1) over the hidden state sequence while keeping model
+parameters fixed at their most recently fitted values, using data from the beginning of the most
+recent fitting window up to day t. After obtaining the optimal hidden state sequence, we extract
+the final day’s state as the online state inference ˆst for day t, ensuring that the regime label ˆst relies
+solely on information available up to that day. Our approach differs from Bulla’s, which applied an
+HMM to a rolling window of the same length but fitted a full model every day without performing
+online inference. We believe that the regime model parameters Θ should remain consistent rather
+than changing daily. The jump penalty selection process is discussed in Step four.
+5It is worth emphasizing that, due to the unsupervised nature of regime identification, we can infer the regime for
+day t only at the end of that day when market data for day t becomes available, a task referred to as “nowcasting”
+by James et al. (2019). Regime forecasting, i.e. predicting the regime for day t + 1 at the end of day t, is addressed
+as a separate task in Step two of our four-step process.
+7
+--- Page 8 ---
+Step Two: Regime F orecast We follow the same approach as Bulla et al. (2011) by using
+the regime label ˆst as the forecast ft+1 for tomorrow. This assumption relies on the belief that
+daily market regimes exhibit high persistence and do not change frequently. Some studies have
+treated the regime forecasting task as a separate classification algorithm, using information up to
+day t to predict the regime label ˆst+1 for day t + 1. These labels can either be learned from Step
+one, as demonstrated in Uysal and Mulvey (2021), or obtained from external sources such as the
+NBER recession indicators, as shown in James et al. (2019). We leave the comparison between
+a simple forecast, as presented here, and a separate machine learning classification algorithm for
+future research to determine which approach is superior.
+Step Three: Portfolio Model We maintain a two-asset world, switching between a weight
+of 0.0 or 1.0 in the index based on the regime forecast ft+1. If the next day is predicted to be
+in the high-volatility regime, we allocate the entire investment to the risk-free asset; otherwise,
+it all goes into the index. As demonstrated by Bulla et al. (2011), this volatility-averse portfolio
+strategy effectively reduces volatility while modestly improving the overall strategy’s Sharpe ratio
+after accounting for transaction costs. While other portfolio models in a two-asset world, such as
+weighting as a linear function of probability forecast, exist, Nystrup et al. (2016) has shown that they
+fall short of the seemingly simple 0/1 strategy in terms of performance. Alternative possibilities,
+such as short selling the index, fail to achieve a reduction in volatility and consequently do not
+yield satisfactory results. We leave the exploration of integrating regime forecasts into advanced
+portfolio models like the Black–Litterman model (Kolm et al., 2021) within our four-step process
+to future research.
+It’s worth noting that selling all index positions shortly after buying them is impractical for
+portfolio managers. Hence, the persistence of the inferred regime label sequence {ˆst} is crucial.
+Bulla et al. (2011) address this by applying a median-filtering procedure on the label sequence,
+which, in essence, means that the investor only switches asset allocation positions when a majority
+of days within a waiting period indicate a regime shift. Nystrup et al. (2015), utilizing an adaptively
+estimated HMM, adopts a similar procedure, shifting positions only when “the confidence in the
+(regime shift) prediction is above 95%”. These procedures enhance performance by mitigating the
+lack of persistence seen in HMM’s inferred state sequence. In our approach, thanks to the inherent
+8
+--- Page 9 ---
+persistence offered by JMs, we can avoid such filtering altogether, eliminating the introduction of
+additional hyperparameters related to the number of waiting days or confidence levels.
+Step F our: Out-of-sample T esting We employ a single time-series data split, resulting in
+training, validation, and test periods 6. We identify the optimal jump penalty λ based on the
+strategy’s performance during the validation period and apply this λ throughout the test period
+to assess its effectiveness. To achieve this, for each candidate value of λ, we aggregate its online
+forecasts over the validation period and calculate various strategy performance metrics7. The jump
+penalty that leads to the highest Sharpe ratio achieved during the validation period is selected.
+Our analysis indicates that this chosen λ also excels in other performance metrics. To ensure the
+robustness of this selection, we employ a long enough validation period in the empirical studies.
+We then apply this selected penalty on the test period to evaluate and report the final performance
+metrics.
+3 Data and Features
+3.1 Data
+The data used in this article includes daily total return series for three major US equity indices:
+S&P 500, DJIA, and Nasdaq-100, sourced from the Bloomberg Terminal. Table 1 provides details
+on their tickers, start dates, and the validation/test period durations, all extending until the end
+of October 2023. We clarify that the strategy is constructed independently for each of the three
+indices. For the US risk-free rate, we employ the US Treasury bills’ 3-month constant maturity
+yield from Global Financial Data, following the guidance of Fairbanksa et al. (2021).
+Equity Index Ticker Start Date Validation Period Test Period
+S&P 500 SPX 1960-1 1968 – 1990 1990 – 2023
+DJIA INDU 1960-1 1968 – 1990 1990 – 2023
+Nasdaq-100 NDX 1985-7 1993 – 2002 2002 – 2023
+Table 1: Bloomberg Tickers, Start Dates, and Validation/Test Period Durations for the Three US
+Equity Indices.
+6While a nested cross-validation process, which would update the optimal value of λ periodically (e.g., annually),
+could potentially enhance performance, we prioritize robustness by seeking a unique optimal jump penalty that is
+effective over the entire test period.
+7A detailed list of performance metrics can be found in Section 4.
+9
+--- Page 10 ---
+3.2 Features
+The quality of the feature set plays a pivotal role in enhancing the effectiveness of jump models.
+In this article, our goal is to develop a feature set for JMs that strikes a balance between infor-
+mativeness and dimensionality, while solely relying on the log-return series itself. This approach
+allows a fair comparison with HMMs, our baseline method, which also focuses only on return se-
+ries8. We prioritize lower dimensionality in the feature set to mitigate the sensitivity of general
+clustering algorithms to the challenges associated with high-dimensional data, such as collinear-
+ity. In clustering, unlike regression where a coefficient of zero can completely exclude a feature,
+every feature equally contributes to the squared ℓ2-distance in the loss function, unless explicitly
+weighted otherwise. While the ideal process involves creating an extensive feature set and refining
+it via a feature selection mechanism such as sparse jump models (SJMs) used in cryptocurrency
+markets (Cortese et al., 2023a), we leave it for future research due to the added complexity and
+extra hyperparameters.
+In our analysis, we focus on return and volatility features derived from index return series, as
+these are crucial components for understanding index performance. We utilize a set of exponentially
+weighted moving (EWM) measures with varying half-lives, a widely accepted method in both
+industry and academia. The selection of half-life for these EWM measures is crucial, balancing the
+consideration of effects over long and short horizons. Short-horizon EWM measures respond quickly
+to market fluctuations but often include substantial noise prevalent in index returns. In contrast,
+EWM measures with long half-lives filter out noise but may be less sensitive to recent price changes.
+This concept is directly relevant to jump models, where features based on short half-lives exhibit
+high variability and thus yield less persistent regimes even when heavily penalized, while features
+with longer half-lives produce smoother, more persistent regimes. Due to the substantial amount
+of noise in daily index returns, based on our experience, we prefer features with longer half-lives,
+which provide a stable basis for regime identification in jump models.
+The composition of our final feature set is detailed in Table 2. As highlighted in previous
+research (Schwert, 1989; Bulla, 2011), market regimes are predominantly characterized by their
+volatility profiles. Consequently, our feature set comprises three volatility-related features and one
+8While incorporating exogenous variables like the VIX index (Nystrup et al., 2016) and economic indicators (Kim
+and Kwon, 2023) could enhance regime identification, their exploration in JMs is reserved for future research.
+10

@@ -1,0 +1,100 @@
+broker:
+  paper_trading: true
+  symbols:
+    - SPY
+    - QQQ
+    - AAPL
+    - MSFT
+    - AMZN
+    - GOOGL
+    - NVDA
+    - META
+    - TSLA
+    - AMD
+  timeframe: 1Day
+  alpaca_base_url: "https://paper-api.alpaca.markets"
+
+hmm:
+  n_candidates: [2, 3]
+  n_init: 10
+  covariance_type: "full"
+  min_train_bars: 504
+  retrain_interval_days: 7
+  stability_bars: 1
+  flicker_window: 30
+  flicker_threshold: 10
+  min_confidence: 0.30
+
+strategy:
+  low_vol_allocation: 1.0
+  low_vol_leverage: 1.50
+  mid_vol_allocation_trend: 1.0
+  mid_vol_allocation_no_trend: 0.50
+  high_vol_allocation: 0.50
+  rebalance_threshold: 0.10
+  uncertainty_size_mult: 1.0
+
+risk:
+  max_exposure: 1.50
+  max_leverage: 1.50
+  max_single_position: 0.50
+  max_correlated_exposure: 0.80
+  max_concurrent: 5
+  max_daily_trades: 20
+  max_risk_per_trade: 0.02
+  min_position_value: 100.0
+  daily_dd_reduce: 0.05
+  daily_dd_halt: 0.08
+  weekly_dd_reduce: 0.10
+  weekly_dd_halt: 0.15
+  max_dd_from_peak: 0.20
+  low_vol_max_leverage: 1.50
+  default_leverage: 1.0
+  max_spread_pct: 0.005
+  duplicate_window_seconds: 60
+  correlation_lookback_days: 60
+  correlation_reduce_threshold: 0.70
+  correlation_reject_threshold: 0.85
+
+jump_model:
+  n_regimes: 3
+  jump_penalty: 50.0
+  n_init: 10
+  max_iter: 100
+
+backtest:
+  commission_pct: 0.0005
+  slippage_pct: 0.0002
+  initial_capital: 100000.0
+  train_window: 504
+  test_window: 126
+  step_size: 126
+  risk_free_rate: 0.045
+  regime_windows:
+    dotcom_bust_2000_2002: ["2000-09-01", "2002-10-31"]
+    gfc_2008: ["2007-10-01", "2009-03-31"]
+    debt_ceiling_2011: ["2011-06-01", "2011-10-31"]
+    vol_spike_2018: ["2018-01-01", "2018-12-31"]
+    covid_crash_2020: ["2020-02-01", "2020-06-30"]
+    bear_2022: ["2022-01-01", "2022-12-31"]
+    chop_2023_2024: ["2023-01-01", "2024-12-31"]
+
+# HMM disagreement dampening: when HMM disagrees with Jump Model, multiply
+# position sizes by this factor (0.8 = 20% reduction). Tunable.
+hmm_disagreement_dampening: 0.8
+
+# Drift monitoring: compares live dry-run regime calls against backtest expectations
+drift_monitoring:
+  enabled: true
+  # Number of consecutive days of drift before alerting (default: 10)
+  max_consecutive_drift_days: 10
+  # Rolling window for comparison (trading days)
+  comparison_window: 30
+  # Max acceptable deviance in agreement rate vs backtest (0.0-1.0)
+  max_agreement_deviance: 0.15
+
+monitoring:
+  dashboard_refresh_seconds: 5
+  alert_rate_limit_minutes: 15
+  log_retention_days: 30
+  max_log_size_mb: 10

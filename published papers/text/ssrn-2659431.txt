@@ -1,0 +1,276 @@
+TITLE: ssrn-2659431.pdf
+AUTHOR: Unknown
+PAGES: 76
+
+
+--- Page 1 ---
+Volatility-Managed Portfolios
+ALAN MOREIRA and TYLER MUIR∗
+ABSTRACT
+Managed portfolios that take less risk when volatility is high produce large alphas, in-
+crease Sharpe ratios, and produce large utility gains for mean-variance investors. We
+document this for the market, value, momentum, proﬁtability, return on equity, in-
+vestment, and betting-against-beta factors, as well as the currency carry trade. Volatil-
+ity timing increases Sharpe ratios because changes in volatility are not offset by pro-
+portional changes in expected returns. Our strategy is contrary to conventional wis-
+dom because it takes relatively less risk in recessions. This rules out typical risk-based
+explanations and is a challenge to structural models of time-varying expected returns.
+∗Yale School of Management. We thank the Editor (Ken Singleton), two anonymous referees, Matthew
+Baron, Jonathan Berk, Olivier Boguth, John Campbell, John Cochrane, Kent Daniel, Peter DeMarzo, Wayne
+Ferson, Marcelo Fernandes, Stefano Giglio, William Goetzmann, Mark Grinblatt, Ben Hebert, Steve Heston,
+Jon Ingersoll, Ravi Jagannathan, Bryan Kelly, Ralph Koijen, Serhiy Kosak, Hanno Lustig, Toby Moskowitz,
+Justin Murﬁn, Stefan Nagel, David Ng, Lubos Pastor, Lasse Pedersen, Myron Scholes, Ivan Shaliastovich,
+Tuomo Vuoltenahoo, Jonathan Wallen, Lu Zhang, and participants at Yale SOM, UCLA Anderson, Stanford
+GSB, Michigan Ross, Chicago Booth, Ohio State, Baruch College, Cornell, the NYU Five Star conference,
+the Colorado Winter Finance Conference, the Jackson Hole Winter Finance Conference, the ASU Sonoran
+Conference, the UBC winter conference, the NBER, the Paul Woolley Conference, the SFS Calvacade, and
+Arrowstreet Capital for comments. We especially thank Nick Barberis for many useful discussions. We also
+thank Ken French, Lasse Pedersen, Alexi Savov, Adrien Verdelhan, and Lu Zhang for providing data. Both
+authors disclose that, after our work had already circulated, this research was solicited for compensated
+presentations at Arrowstreet Capital, Mellon Capital, Panagora Asset Management, and Phase Capital.
+Electronic copy available at: https://ssrn.com/abstract=2659431
+--- Page 2 ---
+We construct portfolios that scale monthly returns by the inverse of their previous month’s
+realized variance, decreasing risk exposure when variance was recently high and vice
+versa. We call these volatility-managed portfolios. We document that this simple trading
+strategy earns large alphas across a wide range of asset pricing factors, suggesting that
+investors can beneﬁt from volatility timing. We then interpret these results from both a
+portfolio choice and a general equilibrium perspective.
+We motivate our analysis from the vantage point of a mean-variance investor, who ad-
+justs their allocation according to the attractiveness of the mean-variance trade-off,µt/σ2
+t .
+Because variance is highly forecastable at short horizons, and variance forecasts are only
+weakly related to future returns at these horizons, our volatility-managed portfolios pro-
+duce signiﬁcant risk-adjusted returns for the market, value, momentum, proﬁtability, re-
+turn on equity, investment, and betting-against-beta factors in equities as well as for the
+currency carry trade. Annualized alphas and Sharpe ratios with respect to the original
+factors are substantial. For the market portfolio our strategy produces an alpha of 4.9%,
+an appraisal ratio of 0.33, and an overall 25% increase in the buy-and-hold Sharpe ratio.
+Figure 1 provides intuition for our results for the market portfolio. In line with our
+trading strategy, we group months by the previous month’s realized volatility and plot
+average returns, volatility, and the mean-variance trade-off over the subsequent month.
+There is little relation between lagged volatility and average returns but there is a strong
+relationship between lagged volatility and current volatility. This means that the mean-
+variance trade-off weakens in periods of high volatility. From a portfolio choice perspec-
+tive, this pattern implies that a standard mean-variance investor should time volatility,
+1
+Electronic copy available at: https://ssrn.com/abstract=2659431
+--- Page 3 ---
+that is, take more risk when the mean-variance trade-off is attractive (volatility is low),
+and take less risk when the mean-variance trade-off is unattractive (volatility is high).
+From a general equilibrium perspective, this pattern presents a challenge to representa-
+tive agent models focused on the dynamics of risk premia. From the vantage point of
+these theories, the empirical pattern in Figure 1 implies that an investor’s willingness to
+take stock market risk must be higher in periods of high stock market volatility, which
+runs counter to most theories. Sharpening the puzzle is the fact that volatility is typically
+high during recessions, ﬁnancial crises, and in the aftermath of market crashes when
+theory generally suggests investors should, if anything, be more risk averse relative to
+normal times.
+[Figure 1 about here]
+Our volatility-managed portfolios reduce risk-taking during these bad times – times
+when the conventional wisdom is to increase risk-taking or hold risk-taking constant. 1
+For example, in the aftermath of the sharp price declines in the fall of 2008, a widely
+held view was that those that reduced positions in equities were missing a once-in-a-
+generation buying opportunity.2 Yet our strategy cashed out almost completely and re-
+turned to the market only as the spike in volatility receded. Indeed, we show that our
+1For example, in August 2015, a period of high volatility, Vanguard – a leading mutual fund company
+– gave advice consistent with this view :“What to do during market volatility? Perhaps nothing.” See
+https://personal.vanguard.com/us/insights/article/market-volatility-082015.
+2See, for example, John Cochrane (“Is now time to buy stocks?” 2008, Wall Street Journal) and Warren
+Buffet (“Buy America. I am”, 2008, The New York Times) make the case for this view. However, consistent
+with our main ﬁndings, Nagel et al. (2016) show that many households respond to volatility by selling
+stocks in 2008 and that this effect is larger for higher income households, which may be more sophisticated
+traders.
+2
+Electronic copy available at: https://ssrn.com/abstract=2659431
+--- Page 4 ---
+simple strategy worked well throughout several crisis episodes, including the Great De-
+pression, the Great Recession, and 1987 stock market crash. More broadly, we show that
+our volatility-managed portfolios take substantially less risk during recessions.
+These facts may be surprising in light of evidence showing that expected returns are
+high in recessions (Fama and French (1989)) and in the aftermath of market crashes (Muir
+(2016)). To better understand the business cycle behavior of the risk-return trade-off, we
+combine information about time-variation in both expected returns and variance. Using
+a vector autoregression (VAR) we show that in response to a variance shock, the condi-
+tional variance initially increases by far more than the expected return. A mean-variance
+investor would decrease his or her risk exposure by around 50% after a one-standard-
+deviation shock to the market variance. However, since volatility movements are less
+persistent than movements in expected returns, our optimal portfolio strategy prescribes
+a gradual increase in exposure as the initial volatility shock fades. This difference in per-
+sistence helps reconcile the evidence on countercyclical expected returns with the prof-
+itability of our strategy. Relatedly, we also show that our alphas slowly decline as the re-
+balancing period grows because current volatility is a weaker forecast for future volatility
+as we increase horizon.
+We conduct an extensive battery of tests to evaluate the robustness of our result. We
+show that the typical investor can beneﬁt from volatility timing even if subject to realistic
+transaction costs and tight leverage constraints. The strategy works just as well if imple-
+mented through options to achieve high embedded leverage, which further suggests that
+leverage constraints are unlikely to explain the high alphas of our volatility-managed
+3
+Electronic copy available at: https://ssrn.com/abstract=2659431
+--- Page 5 ---
+strategies. Consistent with these results, we show that our volatility-managed strategy
+is different from strategies that explore low-risk anomalies in the cross-section such as
+risk parity (Asness, Frazzini, and Pedersen (2012)) and betting against beta (Frazzini and
+Pedersen (2014)). Moreover, we also study a volatility-managed version of the betting-
+against-beta factor to show how our approach can also be combined with a cross-sectional
+low-risk strategy.
+In the Internet Appendix we show that our strategy works for a credit-risk factor
+formed from excess corporate bond returns, that it works for international stock market
+indices, that it can be further improved through the use of more sophisticated models
+of variance forecasting, that it does not generate fatter left tails than the original factors
+or create option-like payoffs, that it is less exposed to volatility shocks than the original
+factors (ruling out explanations based on the variance risk premium), that it cannot be
+explained by downside market risk (Ang, Chen, and Xing (2006), Lettau, Maggiori, and
+Weber (2014)), disaster risk, or jump risk, and that it outperforms not only using alpha and
+Sharpe ratios but also manipulation-proof measures of performance (Goetzmann et al.
+(2007)).3
+Once we establish that the proﬁtability of our volatility-managed portfolios is a robust
+feature of the data, we study the economic interpretation of our results in terms of utility
+gains, the behavior of the aggregate price of risk, and equilibrium models. First, we ﬁnd
+that mean-variance utility gains from our volatility-managed strategy are large, about
+65% of lifetime utility. This compares favorably with Campbell and Thompson (2008),
+3The Internet Appendix is available in the online version of the article on the Journal of Finance website.
+4
+Electronic copy available at: https://ssrn.com/abstract=2659431
+--- Page 6 ---
+and a longer literature on return predictability, who ﬁnd mean-variance utility beneﬁts of
+35% from timing expected returns.
+Next we show more formally how the alpha of our volatility-managed portfolio re-
+lates to the risk-return trade-off. In particular, we show that α ∝−cov(µt/σ2
+t , σ2
+t ). Thus,
+consistent with Figure 1, the negative relationship between µt/σ2
+t and conditional vari-
+ance drives our positive alphas. The positive alphas we document across all strategies
+implies that the factor prices of risk, µt/σ2
+t , are negatively related to factor variances in
+each case. When the factors span the conditional mean-variance frontier, this result tells
+us about the aggregate variation in the price of risk, that is, about compensation for risk
+over time and the dynamics of the stochastic discount factor. Formally, we show how
+to use our strategy alpha to construct a stochastic discount factor that incorporates these
+dynamics and that can unconditionally price a broader set of dynamic strategies with a
+large reduction in pricing errors.
+Lastly, we contrast the price of risk dynamics we recover from the data with lead-
+ing structural asset pricing theories. These models all feature a weakly positive corre-
+lation between µt/σ2
+t and variance so that volatility-managed alphas are either nega-
+tive or near zero. This is because in bad times when volatility increases, effective risk-
+aversion in these models also increases, driving up the compensation for risk. This is a
+typical feature of standard rational, behavioral, and intermediary models of asset pric-
+ing. More speciﬁcally, the alphas of our volatility-managed portfolios pose a challenge to
+macro-ﬁnance models that is statistically sharper than standard risk-return regressions,
+which produce mixed and statistically weak results (see Glosten, Jagannathan, and Run-
+5
+Electronic copy available at: https://ssrn.com/abstract=2659431
+--- Page 7 ---
+kle (1993), Whitelaw (1994), Lundblad (2007), Lettau and Ludvigson (2003)). 4 Consis-
+tent with this view, we simulate artiﬁcial data from these models and show that they
+are able to produce risk-return trade-off regressions that are not easily rejected by the
+data. However, they are very rarely able to produce return histories consistent with the
+volatility-managed portfolio alphas that we document. Thus, the facts documented here
+are sharper challenges to standard models in terms of the dynamic behavior of volatility
+and expected returns.
+The general equilibrium results and broader economic implications that we highlight
+also demonstrate why our approach differs from other asset allocation papers that use
+volatility, because our results can speak to the evolution of the aggregate risk-return
+trade-off. For example, Fleming, Kirby, and Ostdiek (2001, 2003) study daily asset al-
+location across stocks, bonds, and gold based on estimating the conditional covariance
+matrix that performs cross-sectional asset allocation, and Barroso and Santa-Clara (2015)
+and Daniel and Moskowitz (2016) study volatility timing related to momentum crashes.5
+Instead, our approach focuses on the time series of many aggregate priced factors, which
+allows us to give economic content to the returns on the volatility-managed strategies.
+This paper proceeds as follows. Section I documents our main empirical results. Sec-
+tion II studies our strategy in more detail and provides various robustness checks. Section
+III shows formally the economic content of our volatility-managed alphas. Section IV dis-
+cusses implications for structural asset pricing models. Section V concludes.
+4See also related work by Bollerslev et al. (2016), Tang and Whitelaw (2011), and Martin (2016).
+5Daniel et al. (2015) also look at a strategy related to ours for currencies.
+6
+Electronic copy available at: https://ssrn.com/abstract=2659431
+--- Page 8 ---
+I. Main Results
+A. Data Description
+We use both daily and monthly factors from Kenneth French’s website on Mkt, SMB,
+HML, Mom, RMW, and CMA. The ﬁrst three factors are the original Fama-French three
+factors (Fama and French (1996)), while the last two are a proﬁtability and an invest-
+ment factor that they use in their ﬁve-factor model (Fama and French (2015), Novy-Marx
+(2013)). Mom represents the momentum factor, which goes long past winners and short
+past losers. We include daily and monthly data from Hou et al. (2014), which includes
+an investment factor, IA, and a return on equity factor, ROE. In addition, we include the
+betting-against-beta (BAB) factor from Frazzini and Pedersen (2014). Finally, we use data
+on currency returns from Lustig, Roussanov, and Verdelhan (2011) provided by Adrien
+Verdelhan. We use the monthly high minus low carry factor formed on the interest rate
+differential, or forward discount, of various currencies. We have monthly data on returns
+and use daily data on exchange rate changes for the high and low portfolios to construct
+our volatility measure. We refer to this factor as “Carry” or “FX” to save on notation and
+to emphasize that it is a carry factor formed in foreign exchange markets.
+B. Portfolio Formation
+We construct our volatility-managed portfolios by scaling an excess return by the in-
+verse of its conditional variance. Each month our strategy increases or decreases risk
+exposure to the portfolio according to variation in our measure of conditional variance.
+7
+Electronic copy available at: https://ssrn.com/abstract=2659431
+--- Page 9 ---
+The managed portfolio is then
+f σ
+t+1 = c
+ˆσ2
+t ( f )
+ft+1, (1)
+where ft+1 is the buy-and-hold portfolio excess return, ˆσ2
+t ( f ) is a proxy for the portfolio’s
+conditional variance, and the constant c controls the average exposure of the strategy. For
+ease of interpretation, we choose c so that the managed portfolio has the same uncondi-
+tional standard deviation as the buy-and-hold portfolio.6
+The motivation for this strategy comes from the portfolio problem of a mean-variance
+investor who is deciding how much to invest in a risky portfolio (e.g., the market portfo-
+lio). The optimal portfolio weight is proportional to the attractiveness of the risk-return
+trade-off, that is, w∗
+t ∝ Et[ ft+1]
+ˆσ2
+t ( f ) .7 Motivated by empirical evidence that volatility is highly
+variable, persistent, and does not predict returns, we approximate the conditional risk-
+return trade-off by the inverse of the conditional variance. In our main results, we keep
+the portfolio construction even simpler by using the previous month’s realized variance
+as a proxy for the conditional variance,
+ˆσ2
+t ( f ) = RV2
+t ( f ) =
+1
+∑
+d=1/22
+(
+ft+d− ∑1
+d=1/22 ft+d
+22
+)2
+. (2)
+An appealing feature of this approach is that it can be easily implemented by an in-
+6Importantly, c has no effect on our strategy’s Sharpe ratio, and thus the fact that we use the full sample
+to compute c does not impact our results.
+7This is true in the univariate case but also in the multifactor case when factors are approximately
+uncorrelated.
+8
+Electronic copy available at: https://ssrn.com/abstract=2659431
+--- Page 10 ---
+vestor in real time and does not rely on any parameter estimation. We plot the realized
+volatility for each factor in Figure 2. In the Internet Appendix, we consider the use of
+more sophisticated variance forecasting models.8
+[Figure 2 about here]
+C. Empirical Methodology
+We run a time-series regression of the volatility-managed portfolio on the original
+factors,
+f σ
+t+1 = α + β ft+1 + ϵt+1. (3)
+A positive intercept implies that volatility timing increases Sharpe ratios relative to
+the original factors. When this test is applied to systematic factors (e.g., the market port-
+folio) that summarize pricing information for a wide cross-section of assets and strategies,
+a positive alpha implies that our volatility-managed strategy expands the mean-variance
+frontier. We rely on the extensive empirical asset pricing literature in identifying these
+factors. In particular, a large empirical literature ﬁnds that the factors we use summa-
+rize the pricing information contained in a wide set of assets and hence we can focus on
+understanding the behavior of just these factors.
+8See also Ang (2014) for an example of volatility timing using the VIX for a shorter sample.
+9
+Electronic copy available at: https://ssrn.com/abstract=2659431

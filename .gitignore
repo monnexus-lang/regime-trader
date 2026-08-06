@@ -1,0 +1,35 @@
+# Environment & credentials
+.env
+config/credentials.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environment
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Trading state files
+*.lock
+state_snapshot.json
+
+# Logs
+logs/
+*.log
+
+# Backtest output
+backtest_results/
+*.csv
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,42 @@
+# Core
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+
+# HMM
+hmmlearn>=0.3.0
+
+# Technical analysis
+ta>=0.10.0
+
+# Machine learning
+scikit-learn>=1.2.0
+
+# Broker
+alpaca-py>=0.24.0
+alpaca-trade-api>=3.0.0
+websocket-client>=1.5.0
+
+# Config
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# Scheduling & runtime
+schedule>=1.2.0
+
+# Dashboard (terminal)
+rich>=13.0.0
+
+# Dashboard (web)
+streamlit>=1.28.0
+plotly>=5.15.0
+
+# Alerts
+requests>=2.28.0
+
+# Data fallback
+yfinance>=0.2.0
+
+# Validation
+pytest>=7.4.0
+pytest-mock>=3.11.0
