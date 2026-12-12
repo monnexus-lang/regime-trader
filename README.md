@@ -1,6 +1,6 @@
 # Regime Trader — HMM-Based Automated Trading System
 
-A fully automated trading bot that uses **Hidden Markov Models (HMMs)** to detect market volatility regimes and dynamically adjust portfolio allocation. Built with Claude Code.
+An experimental automated trading research system that uses **Hidden Markov Models (HMMs)** to detect market volatility regimes and dynamically adjust portfolio allocation. 
 
 ## How It Works
 
@@ -57,7 +57,18 @@ regime-trader/
 
 ## ⚠️ Disclaimer
 
-This is for research and paper-trading only. Trading involves real risk. Backtested results do not guarantee future performance. Always extensively test your strategies on a paper account before considering live trading.
+**Not financial advice.** This is for research and paper trading only.
+Trading involves real risk and can lose some or all of your money. Backtested
+results are hypothetical, can overfit, and do not guarantee future
+performance. Test extensively on a paper account first, keep live trading
+disabled unless you fully understand the code and risks, and never commit real
+credentials — use a local, git-ignored `.env`. Any credential that has been
+committed publicly should be revoked and rotated.
+
+## References
+
+See `docs/REFERENCES.md` for the academic papers this project draws on.
+Paper PDFs are not redistributed in this repository.
 
 ## License
 

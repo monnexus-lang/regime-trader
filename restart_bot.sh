@@ -1,6 +1,6 @@
 #!/bin/bash
 # Restart regime-trader bot cleanly with setsid (survives SSH disconnect)
-cd /home/ubuntu/regime-trader
+cd "$(dirname "$0")"
 
 # Kill any existing bot process (correct pattern: relative path)
 pkill -f "\.venv/bin/python main\.py" 2>/dev/null

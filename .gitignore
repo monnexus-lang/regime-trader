@@ -33,3 +33,13 @@ backtest_results/
 # OS
 .DS_Store
 Thumbs.db
+
+# Added during public-repo clean-up
+.env.*
+!.env.example
+config/settings.local.yaml
+*.local.yaml
+data/output/
+output/
+outputs/
+published papers/

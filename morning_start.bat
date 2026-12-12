@@ -1,5 +1,5 @@
 @echo off
-cd /d "c:\Users\moses\Desktop\AI Projects\regime-trader"
+cd /d "%~dp0"
 
 echo ============================================
 echo  REGIME TRADER — Morning Setup

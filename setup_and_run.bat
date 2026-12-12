@@ -22,12 +22,11 @@ echo [2/5] Dependencies installed.
 
 :: ── 3. Check .env ──
 if not exist .env (
-    echo [3/5] Creating .env from your existing keys...
-    echo ALPACA_API_KEY=PKUMBSXPMGX2OXOSAX7T7FFRZS> .env
-    echo ALPACA_SECRET_KEY=4EvtVpu1SWieFcCgRbNCBxzWEBnwKFXAusLvRQykPoS4>> .env
+    echo [3/5] Creating .env from .env.example - edit it with your own paper-trading keys...
+    copy .env.example .env >nul
     echo ALPACA_PAPER=true>> .env
     echo ALPACA_BASE_URL=https://paper-api.alpaca.markets>> .env
-    echo [3/5] .env created with your Alpaca paper keys.
+    echo [3/5] .env created. Add your own Alpaca paper keys before running.
 ) else (
     echo [3/5] .env file found.
 )
